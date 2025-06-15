@@ -41,7 +41,7 @@ return <h1>Ciao, {nome}!</h1>;
 
 ---
 
-## 🗉 3. Props: Parametri personalizzabili
+## 📦 3. Props: Parametri personalizzabili
 
 Le **props** (proprietà) sono il modo in cui un componente genitore può passare dati a un componente figlio. Sono simili ai parametri di una funzione: permettono di rendere un componente dinamico e riutilizzabile con contenuti diversi. Le props sono immutabili: il componente figlio le riceve, ma non le può modificare.
 
@@ -120,7 +120,52 @@ Evita di lasciare `useEffect` senza array di dipendenze, a meno che tu non vogli
 
 ---
 
-## 🔧 6. App.jsx: Il cuore della tua app
+## 🌐 6. Chiamate HTTP in React
+
+React non ha un sistema integrato per fare chiamate HTTP, ma puoi usare librerie JavaScript come `fetch` (inclusa nel browser) o `axios` per comunicare con API esterne. Le chiamate HTTP si eseguono di solito dentro `useEffect`, per evitare che vengano effettuate ad ogni render.
+
+### Esempio con `fetch`:
+
+```jsx
+import { useEffect, useState } from 'react';
+
+function Utenti() {
+  const [utenti, setUtenti] = useState([]);
+
+  useEffect(() => {
+    fetch('https://jsonplaceholder.typicode.com/users')
+      .then(res => res.json())
+      .then(data => setUtenti(data));
+  }, []); // eseguito solo una volta
+
+  return (
+    <ul>
+      {utenti.map(u => <li key={u.id}>{u.name}</li>)}
+    </ul>
+  );
+}
+```
+
+### Esempio con `axios`:
+
+```bash
+npm install axios
+```
+
+```jsx
+import axios from 'axios';
+
+useEffect(() => {
+  axios.get('https://jsonplaceholder.typicode.com/users')
+    .then(res => setUtenti(res.data));
+}, []);
+```
+
+Le chiamate HTTP ti permettono di ottenere o inviare dati da e verso un server, indispensabili per creare applicazioni dinamiche basate su dati esterni.
+
+---
+
+## 🛠️ 7. App.jsx: Il cuore della tua app
 
 Il file `App.jsx` è il **componente principale** dell'applicazione. Viene montato dal file `main.jsx` e racchiude tutti gli altri componenti. Pensa ad `App.jsx` come alla radice logica della tua interfaccia: può contenere la barra di navigazione, il router, il layout globale e altre configurazioni comuni a tutte le pagine.
 
@@ -146,7 +191,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(<App />);
 
 ---
 
-## 🌐 7. Come installare Tailwind CSS in React
+## 🌐 8. Come installare Tailwind CSS in React
 
 Tailwind CSS è un framework utility-first che permette di stilizzare i componenti direttamente nel markup. Invece di scrivere classi CSS tradizionali, usi classi predefinite come `bg-blue-500`, `text-center`, `p-4` ecc. Vediamo come integrarlo in un progetto React creato con Vite.
 
